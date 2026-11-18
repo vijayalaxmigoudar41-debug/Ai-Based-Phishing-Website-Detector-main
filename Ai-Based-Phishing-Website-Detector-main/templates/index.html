@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI-Based Phishing Website Detector</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #eef2f7;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            margin: auto;
+            width: 60%;
+            border-radius: 12px;
+            box-shadow: 0 0 10px #aaa;
+        }
+
+        input, textarea {
+            padding: 12px;
+            width: 80%;
+            margin: 10px;
+        }
+
+        button {
+            padding: 12px 25px;
+            background: #1769aa;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 15px;
+            background: #e8f5e9;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>AI-Based Phishing Detector</h1>
+
+    <h2>1. Website URL Detection</h2>
+
+    <form method="POST">
+        <input type="hidden" name="mode" value="url">
+
+        <input type="text" name="url"
+        placeholder="Enter Website URL" required>
+
+        <br>
+        <button type="submit">Check Website</button>
+    </form>
+
+    <hr>
+
+    <h2>2. SMS Phishing Detection</h2>
+
+    <form method="POST">
+        <input type="hidden" name="mode" value="sms">
+
+        <textarea name="message"
+        placeholder="Enter SMS Message" required></textarea>
+
+        <br>
+        <button type="submit">Check SMS</button>
+    </form>
+
+    <hr>
+
+    <h2>3. QR Code Detection</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <input type="hidden" name="mode" value="qr">
+
+        <input type="file" name="qr_image"
+        accept="image/*" required>
+
+        <br>
+        <button type="submit">Scan QR Code</button>
+
+    </form>
+
+    {% if result %}
+
+    <div class="result">
+
+        <h2>Detection Result</h2>
+
+        <h3>{{ result }}</h3>
+
+        <h3>Risk Level: {{ risk }}</h3>
+
+        <h3>Probability / Score: {{ probability }}%</h3>
+
+        {% if qr_url %}
+        <p>QR URL: {{ qr_url }}</p>
+        {% endif %}
+
+        <h3>Reasons:</h3>
+
+        {% for reason in reasons %}
+            <p>{{ reason }}</p>
+        {% endfor %}
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
